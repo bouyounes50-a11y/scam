@@ -1,0 +1,260 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Ori 👉🏻👈🏻 💖</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ffb199);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-120vh) scale(1.6); opacity: 0; }
+    }
+
+    .burst {
+      position: fixed;
+      font-size: 26px;
+      pointer-events: none;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--x), var(--y)) scale(2); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      width: 92%;
+      max-width: 340px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff2e63;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    h2 {
+      color: #ff5e7e;
+      font-size: 16px;
+      font-weight: normal;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+      width: 100%;
+      overflow: hidden; /* 👈 keeps NO inside on iPhone */
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff2e63;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,46,99,0.4);
+    }
+
+    #yesBtn:active { transform: scale(1.1); }
+
+    #noBtn {
+      background-color: #eee;
+      color: #555;
+      position: absolute;
+      left: 50%;
+      top: 80px;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .hidden { display: none; }
+
+    .gif {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 240px;
+      border-radius: 18px;
+    }
+
+    p {
+      color: #444;
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-style: italic;
+      color: #ff5e7e;
+      font-size: 15px;
+    }
+
+    iframe {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <iframe
+    id="music"
+    src="https://www.youtube.com/embed/7lNwG4lZtYk?enablejsapi=1&loop=1&playlist=7lNwG4lZtYk"
+    allow="autoplay"
+  ></iframe>
+
+  <div class="card" id="card">
+    <h1>Ori 👉🏻👈🏻 💖</h1>
+
+    <h2>
+      Ever since you came into my life,<br>
+      everything feels warmer, softer,<br>
+      and a little more magical ✨<br><br>
+      Sooo… I have a tiny question 🥺
+    </h2>
+
+    <h1>Will you be my Valentine? 💌</h1>
+
+    <div class="buttons" id="btnArea">
+      <button id="yesBtn">Yes, obviously 💕</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div id="result" class="hidden">
+      <h1>YOU SAID YES 😭💘</h1>
+      <p>
+        I knew it… but my heart still skipped a beat 🥰<br><br>
+        I can’t wait to spend Valentine’s Day with you,<br>
+        <strong>Ori 👉🏻👈🏻</strong> 🌹
+      </p>
+
+      <img
+        src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+        class="gif"
+      />
+
+      <div class="signature">
+        Peter, your heart 💕
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const area = document.getElementById("btnArea");
+
+    let noScale = 1;
+
+    function moveNoButton() {
+      const areaRect = area.getBoundingClientRect();
+
+      const maxX = areaRect.width - noBtn.offsetWidth;
+      const maxY = areaRect.height - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function shrinkAndRun() {
+      noScale -= 0.15;
+      if (noScale < 0.35) {
+        noScale = 0.35;
+        noBtn.textContent = "😵‍💫";
+      }
+      noBtn.style.transform = `scale(${noScale})`;
+      moveNoButton();
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+    noBtn.addEventListener("click", shrinkAndRun);
+
+    yesBtn.addEventListener("click", (e) => {
+      document.querySelector(".buttons").classList.add("hidden");
+      result.classList.remove("hidden");
+      explodeHearts(e.clientX || innerWidth / 2, e.clientY || innerHeight / 2);
+      playMusic();
+    });
+
+    moveNoButton();
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 5 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 450);
+
+    function explodeHearts(x, y) {
+      for (let i = 0; i < 30; i++) {
+        const burst = document.createElement("div");
+        burst.className = "burst";
+        burst.textContent = "💘";
+        burst.style.left = x + "px";
+        burst.style.top = y + "px";
+        burst.style.setProperty("--x", Math.random() * 300 - 150 + "px");
+        burst.style.setProperty("--y", Math.random() * 300 - 150 + "px");
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1200);
+      }
+    }
+
+    function playMusic() {
+      const iframe = document.getElementById("music").contentWindow;
+      iframe.postMessage(
+        '{"event":"command","func":"playVideo","args":""}',
+        "*"
+      );
+    }
+  </script>
+
+</body>
+</html>
